@@ -1,15 +1,12 @@
 import './style.css';
 
-const downloadUrl = 'https://drive.usercontent.google.com/download?export=download&confirm=t&id=1yJ70TrjIilj9wB9OS18hYN-E4KeaXh9v';
 const toast = document.querySelector('.toast');
 let toastTimer;
 document.querySelectorAll('[data-download]').forEach((button) => {
-  button.addEventListener('click', (event) => {
-    event.preventDefault();
+  button.addEventListener('click', () => {
     clearTimeout(toastTimer);
     toast?.classList.add('show');
     toastTimer = window.setTimeout(() => toast?.classList.remove('show'), 4300);
-    window.location.assign(downloadUrl);
   });
 });
 
